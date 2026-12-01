@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: aviasignals
+    runtime: node
+    plan: free
+    buildCommand: "echo 'No build step'"
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: PUBLIC_URL
+        sync: false
+      - key: MARZPAY_WEBHOOK_SECRET
+        sync: false

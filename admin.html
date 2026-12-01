@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AviaSignals Admin</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --border: #2a2f3a;
+      --text: #e8eaed;
+      --muted: #9aa3b2;
+      --accent: #c41e3a;
+      --green: #22c55e;
+      --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    a { color: var(--blue); }
+    .hidden { display: none !important; }
+
+    /* Login */
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+    }
+    .login-card h1 {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+    .login-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: #0c0e12;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      font-weight: 650;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: #fff; width: 100%; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-sm { padding: 0.4rem 0.7rem; font-size: 0.78rem; border-radius: 8px; }
+    .btn-green { background: #166534; color: #bbf7d0; }
+    .btn-blue { background: #1e3a5f; color: #bfdbfe; }
+    .btn-gray { background: #2a2f3a; color: var(--text); }
+    .btn-danger { background: #7f1d1d; color: #fecaca; }
+    .err { color: #f87171; font-size: 0.85rem; margin-bottom: 0.75rem; }
+
+    /* Shell */
+    .shell { display: none; min-height: 100vh; }
+    .shell.on { display: grid; grid-template-columns: 220px 1fr; }
+    @media (max-width: 800px) {
+      .shell.on { grid-template-columns: 1fr; }
+      .side { display: none; }
+    }
+    .side {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 1.25rem 1rem;
+    }
+    .side .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    .side .brand img { height: 28px; border-radius: 4px; }
+    .side nav button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: inherit;
+      margin-bottom: 0.25rem;
+    }
+    .side nav button.active, .side nav button:hover {
+      background: #222632;
+      color: var(--text);
+    }
+    .main { padding: 1.25rem 1.5rem 2rem; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .top h2 { font-size: 1.2rem; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+    .stat b { display: block; font-size: 1.35rem; margin-bottom: 0.2rem; }
+    .stat span { color: var(--muted); font-size: 0.78rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 0.7rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 650;
+    }
+    .badge.on { background: #14532d; color: #86efac; }
+    .badge.off { background: #3f3f46; color: #d4d4d8; }
+    .badge.paid { background: #1e3a5f; color: #93c5fd; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+    .notice-item {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .notice-item:last-child { border-bottom: none; }
+    .notice-item strong { display: block; margin-bottom: 0.25rem; }
+    .notice-item small { color: var(--muted); }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      display: grid; place-items: center; padding: 1rem; z-index: 50;
+    }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      width: 100%;
+      max-width: 440px;
+    }
+    .modal h3 { margin-bottom: 0.85rem; }
+    .modal-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <!-- Login -->
+  <div class="login-wrap" id="loginView">
+    <div class="login-card">
+      <h1>AviaSignals Admin</h1>
+      <p>Manage users, payments, and notices</p>
+      <div class="err hidden" id="loginErr"></div>
+      <label>Admin email</label>
+      <input id="adminEmail" type="email" placeholder="aviatorpredicta@gmail.com" autocomplete="username" value="aviatorpredicta@gmail.com" />
+      <label>Password</label>
+      <input id="adminPass" type="password" placeholder="Password" autocomplete="current-password" />
+      <button class="btn btn-primary" id="adminLoginBtn">Sign in</button>
+      <p style="margin-top:1rem;font-size:0.8rem;color:var(--muted)">
+        Support: <a href="mailto:aviatorpredicta@gmail.com">aviatorpredicta@gmail.com</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="shell" id="shell">
+    <aside class="side">
+      <div class="brand">
+        <img src="logo.jpg" alt="" />
+        <span>Admin</span>
+      </div>
+      <nav>
+        <button type="button" class="nav-btn active" data-panel="overview">Overview</button>
+        <button type="button" class="nav-btn" data-panel="users">Users</button>
+        <button type="button" class="nav-btn" data-panel="payments">Payments</button>
+        <button type="button" class="nav-btn" data-panel="notices">Notices</button>
+      </nav>
+      <button type="button" class="btn btn-gray btn-sm" id="adminLogout" style="margin-top:1.5rem;width:100%">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="top">
+        <h2 id="panelTitle">Overview</h2>
+        <span style="color:var(--muted);font-size:0.85rem" id="supportLine">aviatorpredicta@gmail.com</span>
+      </div>
+
+      <!-- Overview -->
+      <section class="panel active" id="panel-overview">
+        <div class="stats" id="statsGrid">
+          <div class="stat"><b>—</b><span>Total users</span></div>
+          <div class="stat"><b>—</b><span>Active plans</span></div>
+          <div class="stat"><b>—</b><span>Confirmed paid</span></div>
+          <div class="stat"><b>—</b><span>Completed payments</span></div>
+        </div>
+        <div class="card" style="padding:1rem">
+          <p style="color:var(--muted);font-size:0.9rem;line-height:1.5">
+            Confirm paid users under <strong>Users</strong>, add funds, edit plans, and send notices to members.
+            Live deposits use MarzPay; you can also manually confirm anyone who paid outside the app.
+          </p>
+        </div>
+      </section>
+
+      <!-- Users -->
+      <section class="panel" id="panel-users">
+        <div class="card">
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Plan</th>
+                  <th>Status</th>
+                  <th>Balance</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody">
+                <tr><td colspan="5" style="color:var(--muted)">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payments -->
+      <section class="panel" id="panel-payments">
+        <div class="card">
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Email</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Plan</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsBody">
+                <tr><td colspan="5" style="color:var(--muted)">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notices -->
+      <section class="panel" id="panel-notices">
+        <div class="card" style="padding:1rem;margin-bottom:1rem">
+          <h3 style="margin-bottom:0.75rem;font-size:1rem">Send notice</h3>
+          <label>Title</label>
+          <input id="noticeTitle" placeholder="Announcement" />
+          <label>Message</label>
+          <textarea id="noticeMsg" rows="3" placeholder="Write a message to users…"></textarea>
+          <label>Target</label>
+          <select id="noticeTarget">
+            <option value="all">All users</option>
+            <option value="email">Specific email</option>
+          </select>
+          <div id="noticeEmailWrap" class="hidden">
+            <label>Email</label>
+            <input id="noticeEmail" type="email" placeholder="user@email.com" />
+          </div>
+          <button class="btn btn-primary" id="sendNoticeBtn" style="width:auto;margin-top:0.25rem">Send notice</button>
+        </div>
+        <div class="card" id="noticesList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit user modal -->
+  <div class="modal-bg hidden" id="editModal">
+    <div class="modal">
+      <h3>Edit user</h3>
+      <input type="hidden" id="editEmail" />
+      <label>Name</label>
+      <input id="editName" />
+      <label>Phone</label>
+      <input id="editPhone" />
+      <label>Plan</label>
+      <select id="editPlan">
+        <option value="">None</option>
+        <option value="starter">Starter</option>
+        <option value="pro">Pro</option>
+        <option value="elite">Elite</option>
+      </select>
+      <div class="form-row">
+        <div>
+          <label>Active</label>
+          <select id="editActive">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+        <div>
+          <label>Paid confirmed</label>
+          <select id="editPaid">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+      </div>
+      <label>Set balance (UGX)</label>
+      <input id="editBalance" type="number" />
+      <label>Add funds (UGX)</label>
+      <input id="editAddFunds" type="number" placeholder="0" />
+      <label>Notes</label>
+      <textarea id="editNotes" rows="2"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-gray btn-sm" id="editCancel">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="editSave" style="width:auto">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (s, el = document) => el.querySelector(s);
+    let token = sessionStorage.getItem('as_admin_token') || '';
+
+    function authHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'X-Admin-Token': token
+      };
+    }
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        ...opts,
+        headers: { ...authHeaders(), ...(opts.headers || {}) }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401 && path.startsWith('/api/admin') && path !== '/api/admin/login') {
+        logout();
+      }
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    function logout() {
+      token = '';
+      sessionStorage.removeItem('as_admin_token');
+      $('#shell').classList.remove('on');
+      $('#loginView').classList.remove('hidden');
+    }
+
+    function showApp() {
+      $('#loginView').classList.add('hidden');
+      $('#shell').classList.add('on');
+      loadStats();
+      loadUsers();
+    }
+
+    $('#adminLoginBtn').onclick = async () => {
+      const email = $('#adminEmail').value.trim();
+      const password = $('#adminPass').value;
+      $('#loginErr').classList.add('hidden');
+      const { ok, data } = await api('/api/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password, phone: email })
+      });
+      if (!ok) {
+        $('#loginErr').textContent = data.message || 'Login failed';
+        $('#loginErr').classList.remove('hidden');
+        return;
+      }
+      token = data.token;
+      sessionStorage.setItem('as_admin_token', token);
+      showApp();
+    };
+
+    $('#adminLogout').onclick = logout;
+
+    $$ = (s) => [...document.querySelectorAll(s)];
+    $$('.nav-btn').forEach(btn => {
+      btn.onclick = () => {
+        $$('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        $$('.panel').forEach(p => p.classList.remove('active'));
+        const id = btn.dataset.panel;
+        $('#panel-' + id).classList.add('active');
+        $('#panelTitle').textContent = ({ overview: 'Overview', users: 'Users', payments: 'Payments', notices: 'Notices' })[id];
+        if (id === 'users') loadUsers();
+        if (id === 'payments') loadPayments();
+        if (id === 'notices') loadNotices();
+        if (id === 'overview') loadStats();
+      };
+    });
+
+    async function loadStats() {
+      const { ok, data } = await api('/api/admin/stats');
+      if (!ok) return;
+      const s = data.stats;
+      $('#statsGrid').innerHTML = `
+        <div class="stat"><b>${s.totalUsers}</b><span>Total users</span></div>
+        <div class="stat"><b>${s.activeUsers}</b><span>Active plans</span></div>
+        <div class="stat"><b>${s.confirmedPaid}</b><span>Confirmed paid</span></div>
+        <div class="stat"><b>${s.completedPayments}</b><span>Completed payments</span></div>
+        <div class="stat"><b>${Number(s.totalBalance || 0).toLocaleString()}</b><span>User balances (UGX)</span></div>
+      `;
+      if (s.supportEmail) $('#supportLine').textContent = s.supportEmail;
+    }
+
+    async function loadUsers() {
+      const { ok, data } = await api('/api/admin/users');
+      const body = $('#usersBody');
+      if (!ok) {
+        body.innerHTML = '<tr><td colspan="5">Failed to load</td></tr>';
+        return;
+      }
+      if (!data.users.length) {
+        body.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No users yet</td></tr>';
+        return;
+      }
+      body.innerHTML = data.users.map(u => `
+        <tr>
+          <td>
+            <strong>${escapeHtml(u.name || '—')}</strong><br>
+            <span style="color:var(--muted);font-size:0.78rem">${escapeHtml(u.email)}</span><br>
+            <span style="color:var(--muted);font-size:0.75rem">${escapeHtml(u.phone || '')}</span>
+          </td>
+          <td>${escapeHtml(u.plan || '—')}</td>
+          <td>
+            <span class="badge ${u.active ? 'on' : 'off'}">${u.active ? 'Active' : 'Inactive'}</span>
+            ${u.paidConfirmed ? '<span class="badge paid">Paid</span>' : ''}
+          </td>
+          <td>${Number(u.balance || 0).toLocaleString()}</td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-green btn-sm" data-confirm="${escapeHtml(u.email)}">Confirm paid</button>
+              <button class="btn btn-blue btn-sm" data-edit="${escapeHtml(u.email)}">Edit</button>
+              <button class="btn btn-danger btn-sm" data-del="${escapeHtml(u.email)}">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      body.querySelectorAll('[data-confirm]').forEach(btn => {
+        btn.onclick = async () => {
+          const email = btn.getAttribute('data-confirm');
+          await api('/api/admin/users/' + encodeURIComponent(email), {
+            method: 'POST',
+            body: JSON.stringify({ paidConfirmed: true, active: true, plan: 'pro' })
+          });
+          loadUsers();
+          loadStats();
+        };
+      });
+      body.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.onclick = () => openEdit(btn.getAttribute('data-edit'), data.users);
+      });
+      body.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = async () => {
+          if (!confirm('Delete this user?')) return;
+          await api('/api/admin/users/' + encodeURIComponent(btn.getAttribute('data-del')), { method: 'DELETE' });
+          loadUsers();
+          loadStats();
+        };
+      });
+    }
+
+    function openEdit(email, users) {
+      const u = users.find(x => x.email === email);
+      if (!u) return;
+      $('#editEmail').value = u.email;
+      $('#editName').value = u.name || '';
+      $('#editPhone').value = u.phone || '';
+      $('#editPlan').value = u.plan || '';
+      $('#editActive').value = String(!!u.active);
+      $('#editPaid').value = String(!!u.paidConfirmed);
+      $('#editBalance').value = u.balance || 0;
+      $('#editAddFunds').value = '';
+      $('#editNotes').value = u.notes || '';
+      $('#editModal').classList.remove('hidden');
+    }
+
+    $('#editCancel').onclick = () => $('#editModal').classList.add('hidden');
+    $('#editSave').onclick = async () => {
+      const email = $('#editEmail').value;
+      const payload = {
+        name: $('#editName').value,
+        phone: $('#editPhone').value,
+        plan: $('#editPlan').value || null,
+        active: $('#editActive').value === 'true',
+        paidConfirmed: $('#editPaid').value === 'true',
+        balance: Number($('#editBalance').value || 0),
+        notes: $('#editNotes').value
+      };
+      const add = Number($('#editAddFunds').value || 0);
+      if (add) payload.addFunds = add;
+      await api('/api/admin/users/' + encodeURIComponent(email), {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      $('#editModal').classList.add('hidden');
+      loadUsers();
+      loadStats();
+    };
+
+    async function loadPayments() {
+      const { ok, data } = await api('/api/admin/payments');
+      const body = $('#paymentsBody');
+      if (!ok || !data.payments?.length) {
+        body.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No payments yet</td></tr>';
+        return;
+      }
+      body.innerHTML = data.payments.map(p => `
+        <tr>
+          <td style="font-family:monospace;font-size:0.75rem">${escapeHtml(String(p.reference || '').slice(0, 13))}…</td>
+          <td>${escapeHtml(p.email || '—')}</td>
+          <td>${Number(p.amount || 0).toLocaleString()}</td>
+          <td><span class="badge ${p.status === 'completed' ? 'on' : 'off'}">${escapeHtml(p.status || '—')}</span></td>
+          <td>${escapeHtml(p.plan || '—')}</td>
+        </tr>
+      `).join('');
+    }
+
+    $('#noticeTarget').onchange = () => {
+      $('#noticeEmailWrap').classList.toggle('hidden', $('#noticeTarget').value !== 'email');
+    };
+
+    $('#sendNoticeBtn').onclick = async () => {
+      const payload = {
+        title: $('#noticeTitle').value || 'Notice',
+        message: $('#noticeMsg').value,
+        target: $('#noticeTarget').value,
+        email: $('#noticeEmail').value
+      };
+      if (!payload.message) return alert('Message required');
+      const { ok } = await api('/api/admin/notices', { method: 'POST', body: JSON.stringify(payload) });
+      if (ok) {
+        $('#noticeMsg').value = '';
+        loadNotices();
+      }
+    };
+
+    async function loadNotices() {
+      const { ok, data } = await api('/api/admin/notices');
+      const el = $('#noticesList');
+      if (!ok || !data.notices?.length) {
+        el.innerHTML = '<div class="notice-item" style="color:var(--muted)">No notices yet</div>';
+        return;
+      }
+      el.innerHTML = data.notices.map(n => `
+        <div class="notice-item">
+          <strong>${escapeHtml(n.title)}</strong>
+          <div>${escapeHtml(n.message)}</div>
+          <small>${n.target === 'all' ? 'All users' : ('To ' + escapeHtml(n.email || ''))} · ${new Date(n.createdAt).toLocaleString()}</small>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Restore session
+    if (token) showApp();
+  </script>
+</body>
+</html>

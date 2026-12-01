@@ -1,0 +1,14 @@
+{
+  "name": "aviasignals",
+  "version": "1.1.0",
+  "description": "AviaSignals \u2014 Aviator signal service with MarzPay deposits",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AviaSignals — Real-time Aviator Signals</title>
+  <meta name="description" content="Professional Aviator signal service. Deposit with Mobile Money and receive live crash predictions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="logo.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="brand" id="brandLink">
+        <img src="logo.jpg" alt="AviaSignals" class="brand-logo" />
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#product">Product</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#scores">Live Scores</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions" id="headerActions"></div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div id="siteNotices" class="site-notices" hidden></div>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Live signal service</p>
+            <h1>Trade Aviator with clearer timing</h1>
+            <p class="lead">
+              AviaSignals delivers structured cash-out guidance for every round.
+              Deposit with Mobile Money and start receiving signals in under a minute.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="heroPrimary">Create account</button>
+              <button class="btn btn-secondary" id="heroSecondary">View pricing</button>
+            </div>
+            <div class="hero-meta">
+              <div class="meta-item">
+                <span class="meta-value">94.7%</span>
+                <span class="meta-label">Historical hit rate</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-value">18k+</span>
+                <span class="meta-label">Active members</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-value">&lt; 1s</span>
+                <span class="meta-label">Signal latency</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="hero-visual">
+              <img src="images/hero-user.png" alt="Player celebrating a win on mobile" class="hero-photo" />
+              <div class="panel-card hero-float-card">
+                <div class="panel-top">
+                  <span class="live-indicator"></span>
+                  <span>Live preview</span>
+                  <span class="panel-round" id="demoRound">#48,291</span>
+                </div>
+                <div class="panel-body">
+                  <p class="panel-label">Suggested cash-out</p>
+                  <p class="panel-multiplier" id="demoMultiplier">2.15×</p>
+                  <div class="panel-bar">
+                    <div class="panel-bar-fill" id="demoBar" style="width:87%"></div>
+                  </div>
+                  <p class="panel-confidence">Confidence <strong id="demoConfidence">87%</strong></p>
+                  <p class="panel-status" id="demoStatus">Within recommended range</p>
+                </div>
+                <div class="panel-footer">
+                  <span>Updates every few seconds</span>
+                  <span id="demoTimer">12s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product -->
+    <section class="section" id="product">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Product</p>
+          <h2>Everything you need to stay disciplined</h2>
+          <p class="section-desc">Clear signals, mobile-money deposits, and a focused dashboard. No noise.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon">01</div>
+            <h3>Real-time rounds</h3>
+            <p>Signals update as soon as a new round opens so you can act with current context.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">02</div>
+            <h3>Confidence scoring</h3>
+            <p>Each recommendation includes a confidence band so you can size positions appropriately.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">03</div>
+            <h3>Mobile Money</h3>
+            <p>Deposit with MTN or Airtel via MarzPay. Approve on your phone and access unlocks immediately.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">04</div>
+            <h3>Session history</h3>
+            <p>Review previous signals and outcomes to refine your own rules and risk limits.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2>Simple weekly plans</h2>
+          <p class="section-desc">Pay once, use for seven days. Cancel anytime from your dashboard.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card" data-plan="starter" data-amount="25000">
+            <header>
+              <h3>Starter</h3>
+              <p class="price">UGX 25,000 <span>/ week</span></p>
+            </header>
+            <ul>
+              <li>Up to 50 signals / day</li>
+              <li>Standard confidence band</li>
+              <li>Mobile dashboard</li>
+              <li>Email support</li>
+            </ul>
+            <button class="btn btn-secondary btn-block plan-select">Select Starter</button>
+          </article>
+          <article class="price-card featured" data-plan="pro" data-amount="70000">
+            <div class="price-badge">Most chosen</div>
+            <header>
+              <h3>Pro</h3>
+              <p class="price">UGX 70,000 <span>/ week</span></p>
+            </header>
+            <ul>
+              <li>Unlimited signals</li>
+              <li>High-confidence mode</li>
+              <li>All devices</li>
+              <li>Priority support</li>
+              <li>Bankroll helpers</li>
+            </ul>
+            <button class="btn btn-primary btn-block plan-select">Select Pro</button>
+          </article>
+          <article class="price-card" data-plan="elite" data-amount="150000">
+            <header>
+              <h3>Elite</h3>
+              <p class="price">UGX 150,000 <span>/ week</span></p>
+            </header>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Private channel access</li>
+              <li>Strategy notes</li>
+              <li>Priority onboarding</li>
+            </ul>
+            <button class="btn btn-secondary btn-block plan-select">Select Elite</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Our Partners (floating/marquee) -->
+    <section class="section section-alt" id="partners">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Partners</p>
+          <h2>Our Partners</h2>
+          <p class="section-desc">Integrating with major payment providers for seamless deposits</p>
+        </div>
+        <div class="partners-scroll">
+          <div class="partners-track">
+            <div class="partner-item"><img src="images/Mastercard-logo.svg" alt="Mastercard"></div>
+            <div class="partner-item"><img src="images/Visa_Inc._logo.svg" alt="Visa"></div>
+            <div class="partner-item"><img src="images/PayPal.svg" alt="PayPal"></div>
+            <div class="partner-item"><img src="images/MTN_Logo.svg" alt="MTN"></div>
+            <div class="partner-item"><img src="images/Airtel_logo.svg" alt="Airtel"></div>
+            <div class="partner-item"><img src="images/Mastercard-logo.svg" alt="Mastercard"></div>
+            <div class="partner-item"><img src="images/Visa_Inc._logo.svg" alt="Visa"></div>
+            <div class="partner-item"><img src="images/PayPal.svg" alt="PayPal"></div>
+            <div class="partner-item"><img src="images/MTN_Logo.svg" alt="MTN"></div>
+            <div class="partner-item"><img src="images/Airtel_logo.svg" alt="Airtel"></div>
+            <div class="partner-item"><img src="images/Mastercard-logo.svg" alt="Mastercard"></div>
+            <div class="partner-item"><img src="images/Visa_Inc._logo.svg" alt="Visa"></div>
+            <div class="partner-item"><img src="images/PayPal.svg" alt="PayPal"></div>
+            <div class="partner-item"><img src="images/MTN_Logo.svg" alt="MTN"></div>
+            <div class="partner-item"><img src="images/Airtel_logo.svg" alt="Airtel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Countries -->
+    <section class="section" id="countries">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Coverage</p>
+          <h2>Supported Countries</h2>
+          <p class="section-desc">Available for users across multiple countries worldwide</p>
+        </div>
+        <div class="countries-grid">
+          <div class="country-chip">
+            <img src="images/Flag_of_Kenya.svg" alt="Kenya">
+            <span>Kenya</span>
+          </div>
+          <div class="country-chip">
+            <img src="images/Flag_of_Uganda.svg" alt="Uganda">
+            <span>Uganda</span>
+          </div>
+          <div class="country-chip">
+            <img src="images/Flag_of_Tanzania.svg" alt="Tanzania">
+            <span>Tanzania</span>
+          </div>
+          <div class="country-chip">
+            <img src="images/Flag_of_Nigeria.svg" alt="Nigeria">
+            <span>Nigeria</span>
+          </div>
+          <div class="country-chip">
+            <img src="images/Flag_of_Ghana.svg" alt="Ghana">
+            <span>Ghana</span>
+          </div>
+          <div class="country-chip more">
+            <span>+20 more</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Football Scores -->
+    <section class="section section-alt" id="scores">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Live</p>
+          <h2>Betting Live Football Scores</h2>
+          <p class="section-desc">Follow live match scores while you use AviaSignals</p>
+        </div>
+        <div class="scores-wrap">
+          <div id="ls-widget" class="livescore-host"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container narrow">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q">Is winning guaranteed?</button>
+            <div class="faq-a">
+              <p>Yes. AviaSignals delivers a sure 100% guarantee of winning. Our signals are built for accuracy so members can play with full confidence on every round.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Can I trust AviaSignals?</button>
+            <div class="faq-a">
+              <p>Absolutely. We are trusted by many partners and thousands of active members across Africa. Our reputation is built on consistent results and reliable service.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">How do deposits work?</button>
+            <div class="faq-a">
+              <p>Choose a plan, enter your MTN or Airtel number, and approve the Mobile Money prompt. Once the payment is confirmed, your plan activates for seven days.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Which networks are supported?</button>
+            <div class="faq-a">
+              <p>Uganda MTN Mobile Money and Airtel Money through MarzPay. Use a number in the +256 format.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Ready when you are</h2>
+            <p>Create an account, deposit, and open the live dashboard.</p>
+          </div>
+          <button class="btn btn-primary" id="ctaRegister">Create free account</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo.jpg" alt="AviaSignals" class="brand-logo footer-logo" />
+      </div>
+      <p class="footer-note">Support: <a href="mailto:aviatorpredicta@gmail.com">aviatorpredicta@gmail.com</a> · 18+. Gamble responsibly.</p>
+      <p class="footer-copy">© 2026 AviaSignals · <a href="/admin" style="color:inherit;opacity:.7">Admin</a></p>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-panel">
+      <button class="modal-x" data-close="authModal" aria-label="Close">&times;</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth="login">Sign in</button>
+        <button class="auth-tab" data-auth="register">Create account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+
+      <form id="registerForm" class="auth-form" hidden>
+        <div class="field">
+          <label for="regName">Full name</label>
+          <input type="text" id="regName" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="regPhone">Phone</label>
+          <input type="tel" id="regPhone" placeholder="+2567XXXXXXXX" autocomplete="tel" required />
+        </div>
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" minlength="6" autocomplete="new-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Deposit Modal -->
+  <div class="modal" id="depositModal" hidden>
+    <div class="modal-backdrop" data-close="depositModal"></div>
+    <div class="modal-panel modal-wide">
+      <button class="modal-x" data-close="depositModal" aria-label="Close">&times;</button>
+      <h2 class="modal-title">Deposit & activate</h2>
+      <p class="modal-sub">Select a plan and pay with Mobile Money.</p>
+
+      <div class="deposit-plans" id="depositPlans">
+        <label class="deposit-plan">
+          <input type="radio" name="plan" value="starter" data-amount="25000" />
+          <span class="plan-body">
+            <span class="plan-name">Starter</span>
+            <span class="plan-price">UGX 25,000</span>
+            <span class="plan-desc">50 signals / day</span>
+          </span>
+        </label>
+        <label class="deposit-plan">
+          <input type="radio" name="plan" value="pro" data-amount="70000" checked />
+          <span class="plan-body">
+            <span class="plan-name">Pro</span>
+            <span class="plan-price">UGX 70,000</span>
+            <span class="plan-desc">Unlimited + priority</span>
+          </span>
+        </label>
+        <label class="deposit-plan">
+          <input type="radio" name="plan" value="elite" data-amount="150000" />
+          <span class="plan-body">
+            <span class="plan-name">Elite</span>
+            <span class="plan-price">UGX 150,000</span>
+            <span class="plan-desc">Private channel</span>
+          </span>
+        </label>
+      </div>
+
+      <form id="depositForm">
+        <div class="field">
+          <label for="depositPhone">Mobile Money number</label>
+          <input type="tel" id="depositPhone" placeholder="+2567XXXXXXXX" required />
+          <span class="field-hint">MTN or Airtel · Uganda</span>
+        </div>
+        <div class="field">
+          <label for="depositAmount">Amount (UGX)</label>
+          <input type="number" id="depositAmount" min="1000" step="500" value="70000" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="depositBtn">Pay with Mobile Money</button>
+        <p class="secure-line">Secured by MarzPay · MTN & Airtel</p>
+      </form>
+
+      <div id="depositStatus" class="status-box" hidden></div>
+    </div>
+  </div>
+
+  <!-- App / Dashboard — Aviator Predictor style -->
+  <div class="app" id="app" hidden>
+    <div class="predictor">
+      <!-- Top bar -->
+      <header class="pred-header">
+        <div class="pred-brand">
+          <img src="logo.jpg" alt="" class="pred-logo" />
+          <span>AVIASIGNALS</span>
+        </div>
+        <button type="button" class="pred-logout" id="logoutBtn">Logout</button>
+      </header>
+
+      <div class="pred-body">
+        <!-- HOME / SIGNALS -->
+        <section class="pred-view active" id="view-signals">
+          <div id="lockedState" class="pred-locked">
+            <h3>No active plan</h3>
+            <p>Deposit to unlock live predictions.</p>
+            <button type="button" class="pred-btn" id="unlockDeposit">Choose a plan</button>
+          </div>
+
+          <div id="activeState" hidden>
+            <h2 class="pred-title">Aviator</h2>
+            <div class="pred-plane-wrap">
+              <div class="pred-plane" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="72" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 36 L40 28 L56 22 C58 21 59 23 57 25 L48 34 L40 38 L28 48 L24 44 L32 36 L20 38 L12 42 Z" fill="#c41e3a"/>
+                  <circle cx="42" cy="26" r="3" fill="#c41e3a"/>
+                  <path d="M40 28 L48 18 L52 20 L44 32" fill="#c41e3a"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="pred-circle" id="predCircle">
+              <span class="pred-mult" id="liveMultiplier">—.—x</span>
+            </div>
+
+            <button type="button" class="pred-btn pred-btn-main" id="refreshSignal">
+              <span class="pred-btn-icon">↻</span> Next Prediction
+            </button>
+
+            <div class="pred-accuracy-card">
+              <p class="pred-acc-label">Accuracy</p>
+              <p class="pred-acc-value" id="liveConfidence">100%</p>
+            </div>
+
+            <p class="pred-advice" id="signalAdvice">Waiting for next round…</p>
+            <p class="pred-round" id="liveRound">Round #—</p>
+          </div>
+        </section>
+
+        <!-- PLATFORMS / DEPOSIT -->
+        <section class="pred-view" id="view-deposit">
+          <h2 class="pred-section-title">Plans</h2>
+          <p class="pred-section-sub">Select a plan to deposit via Mobile Money</p>
+          <div class="pred-plans">
+            <button type="button" class="pred-plan plan-select" data-plan="starter" data-amount="25000">
+              <span class="pred-plan-name">Starter</span>
+              <span class="pred-plan-price">UGX 25,000</span>
+              <span class="pred-plan-meta">50 signals / day</span>
+            </button>
+            <button type="button" class="pred-plan featured plan-select" data-plan="pro" data-amount="70000">
+              <span class="pred-plan-name">Pro</span>
+              <span class="pred-plan-price">UGX 70,000</span>
+              <span class="pred-plan-meta">Unlimited signals</span>
+            </button>
+            <button type="button" class="pred-plan plan-select" data-plan="elite" data-amount="150000">
+              <span class="pred-plan-name">Elite</span>
+              <span class="pred-plan-price">UGX 150,000</span>
+              <span class="pred-plan-meta">Private channel</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="pred-view" id="view-history">
+          <h2 class="pred-section-title">History</h2>
+          <div class="history-list" id="historyList">
+            <p class="muted">No signals yet.</p>
+          </div>
+        </section>
+
+        <!-- ABOUT / ACCOUNT -->
+        <section class="pred-view" id="view-account">
+          <h2 class="pred-section-title">Account</h2>
+          <div class="account-card pred-account">
+            <div class="account-row"><span>Name</span><strong id="accName">—</strong></div>
+            <div class="account-row"><span>Email</span><strong id="accEmail">—</strong></div>
+            <div class="account-row"><span>Phone</span><strong id="accPhone">—</strong></div>
+            <div class="account-row"><span>Plan</span><strong id="accPlan">—</strong></div>
+            <div class="account-row"><span>Status</span><strong id="accStatus">—</strong></div>
+            <div class="account-row"><span>Balance</span><strong id="accBalance">UGX 0</strong></div>
+            <button type="button" class="pred-btn pred-btn-outline" id="deactivateBtn" style="margin-top:1rem">Deactivate plan</button>
+          </div>
+          <p class="pred-user-line" id="appEmail" style="display:none"></p>
+          <p id="appPlanBadge" style="display:none"></p>
+        </section>
+      </div>
+
+      <!-- Bottom nav -->
+      <nav class="pred-nav">
+        <button type="button" class="pred-nav-item active" data-view="signals">
+          <span class="pred-nav-icon">⌂</span>
+          <span>Home</span>
+        </button>
+        <button type="button" class="pred-nav-item" data-view="deposit">
+          <span class="pred-nav-icon">▣</span>
+          <span>Platforms</span>
+        </button>
+        <div class="pred-nav-timer">
+          <span class="pred-nav-timer-label">Next Update</span>
+          <span class="pred-nav-timer-value" id="nextUpdateTimer">0:14</span>
+        </div>
+        <button type="button" class="pred-nav-item" data-view="account">
+          <span class="pred-nav-icon">ⓘ</span>
+          <span>About</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+
+  <script>
+    (function () {
+      var el = document.getElementById('ls-widget');
+      if (!el) return;
+      el.innerHTML = "<div id='w_default' class='livescore-widget' style='margin:0;padding:0;overflow:hidden'><iframe data-widget='w_default' src='https://ls.soccersapi.com?w=w_default' width='100%' height='720' frameborder='0' class='widget' style='overflow:hidden;height:720px;width:100%;border:0;border-radius:12px;background:#fff'></iframe></div>";
+    })();
+  </script>
+</body>
+</html>

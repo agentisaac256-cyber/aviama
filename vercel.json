@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/payments/:ref", "destination": "/api/payments/[ref]?ref=:ref" },
+    { "source": "/api/transactions/:ref", "destination": "/api/transactions/[ref]?ref=:ref" }
+  ]
+}
